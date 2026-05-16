@@ -1,0 +1,9 @@
+gradio
+google-generativeai
+pypdf
+langchain
+langchain-community
+sentence-transformers
+chromadb
+pypdf2
+langchain-text-splitters

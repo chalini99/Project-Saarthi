@@ -1,0 +1,179 @@
+Your Question,output,timestamp
+,,2026-05-15 23:54:56.268049
+,,2026-05-15 23:54:58.977252
+How to crack placements?,"Okay, let's break down binary search. It's a super-efficient algorithm for [K
+finding a specific value within a *sorted* list or array. Here's a breakdow[8D[K
+breakdown of how it works, with explanations and an example:
+
+**1. The Core Idea**
+
+Binary search works by repeatedly dividing the search interval in half.  In[2D[K
+Instead of checking each element one by one (like a linear search), it stra[4D[K
+strategically eliminates half of the remaining possibilities with each comp[4D[K
+comparison. This makes it significantly faster for large datasets.
+
+**2. Key Requirements**
+
+* **Sorted Data:**  This is *crucial*. Binary search *only* works on data t[1D[K
+that is sorted in ascending order (or descending order). If the data isn't [K
+sorted, you'll get incorrect results.
+* **Access to the Middle Element:** You need a way to quickly access the el[2D[K
+element at the middle of the current search interval. This is usually provi[5D[K
+provided by the array or list's indexing capabilities.
+
+**3. The Algorithm - Step-by-Step**
+
+Let's say you want to find the number `25` in the following sorted list: `[[2D[K
+`[5, 10, 15, 20, 25, 30, 35]`
+
+1. **Initialization:**
+   * `low = 0` (The index of the first element)
+   * `high = 6` (The index of the last element)
+
+2. **Calculate the Middle Index:**
+   * `mid = (low + high) // 2`  (Integer division -  we want a whole number[6D[K
+number index)
+   * In this case, `mid = (0 + 6) // 2 = 3`  (The middle element is at inde[4D[K
+index 3, which is `20`)
+
+3. **Compare:**
+   * `list[mid] = 20` (The value at the middle index)
+   * `25 > 20` (The target value `25` is greater than the middle element `2[2D[K
+`20`)
+
+4. **Adjust the Search Interval:**
+   * Since `25 > 20`, the target value must be in the *right half* of the l[1D[K
+list.  Therefore, we discard the left half.
+   * `low = mid + 1 = 3 + 1 = 4`  (The new low index is 4)
+
+5. **Repeat:**
+   * Now, `low = 4` and `high = 6`.
+   * `mid = (4 + 6) // 2 = 5` (The middle element is at index 5, which is `[1D[K
+`30`)
+   * `25 > 30` is false. `25 <= 30` is true.
+   * `low = mid + 1 = 5 + 1 = 6`
+
+6. **Final Check:**
+   * Now `low = 6` and `high = 6`.  This means `mid = 6`.
+   * `list[mid] = 35`
+   * `25 > 35` is false. `25 <= 35` is true.
+   *  `low == high` (6 == 6) is true!  We found our target value!
+
+**7. Termination Conditions**
+
+The search continues until one of these conditions is met:
+
+* **Target Found:** `low == high`. This means the search has narrowed down [K
+to a single element, which is the target.
+* **`low > high`:** This means the search interval has become empty. The ta[2D[K
+target value is not in the list.
+
+
+**8. Pseudocode**
+
+```
+function binary_search(list, target):
+  low = 0
+  high = length(list) - 1
+
+  while low <= high:
+    mid = (low + high) // 2
+
+    if list[mid] == target:
+      return mid  // Target found!
+    elif list[mid] < target:
+      low = mid + 1  // Target is in the right half
+    else:
+      high = mid - 1 // Target is in the left half
+
+  return -1  // Target not found (you can return
+
+",2026-05-15 23:58:07.782841
+How to crack placements?,"Okay, let's break down binary search. It's a super-efficient algorithm for [K
+finding a specific value within a *sorted* list or array. Here's a breakdow[8D[K
+breakdown of how it works, with explanations and an example:
+
+**1. The Core Idea**
+
+Binary search works by repeatedly dividing the search interval in half.  In[2D[K
+Instead of checking each element one by one (like a linear search), it stra[4D[K
+strategically eliminates half of the remaining possibilities with each comp[4D[K
+comparison. This makes it significantly faster for large datasets.
+
+**2. Key Requirements**
+
+* **Sorted Data:**  This is *crucial*. Binary search *only* works on data t[1D[K
+that is sorted in ascending order (or descending order). If the data isn't [K
+sorted, you'll get incorrect results.
+* **Access to the Middle Element:** You need a way to quickly access the el[2D[K
+element at the middle of the current search interval. This is usually provi[5D[K
+provided by the array or list's indexing capabilities.
+
+**3. The Algorithm - Step-by-Step**
+
+Let's say you want to find the number `25` in the following sorted list: `[[2D[K
+`[5, 10, 15, 20, 25, 30, 35]`
+
+1. **Initialization:**
+   * `low = 0` (The index of the first element)
+   * `high = 6` (The index of the last element)
+
+2. **Calculate the Middle Index:**
+   * `mid = (low + high) // 2`  (Integer division -  we want a whole number[6D[K
+number index)
+   * In this case, `mid = (0 + 6) // 2 = 3`  (The middle element is at inde[4D[K
+index 3, which is `20`)
+
+3. **Compare:**
+   * `list[mid] = 20` (The value at the middle index)
+   * `25 > 20` (The target value `25` is greater than the middle element `2[2D[K
+`20`)
+
+4. **Adjust the Search Interval:**
+   * Since `25 > 20`, the target value must be in the *right half* of the l[1D[K
+list.  Therefore, we discard the left half.
+   * `low = mid + 1 = 3 + 1 = 4`  (The new low index is 4)
+
+5. **Repeat:**
+   * Now, `low = 4` and `high = 6`.
+   * `mid = (4 + 6) // 2 = 5` (The middle element is at index 5, which is `[1D[K
+`30`)
+   * `25 > 30` is false. `25 <= 30` is true.
+   * `low = mid + 1 = 5 + 1 = 6`
+
+6. **Final Check:**
+   * Now `low = 6` and `high = 6`.  This means `mid = 6`.
+   * `list[mid] = 35`
+   * `25 > 35` is false. `25 <= 35` is true.
+   *  `low == high` (6 == 6) is true!  We found our target value!
+
+**7. Termination Conditions**
+
+The search continues until one of these conditions is met:
+
+* **Target Found:** `low == high`. This means the search has narrowed down [K
+to a single element, which is the target.
+* **`low > high`:** This means the search interval has become empty. The ta[2D[K
+target value is not in the list.
+
+
+**8. Pseudocode**
+
+```
+function binary_search(list, target):
+  low = 0
+  high = length(list) - 1
+
+  while low <= high:
+    mid = (low + high) // 2
+
+    if list[mid] == target:
+      return mid  // Target found!
+    elif list[mid] < target:
+      low = mid + 1  // Target is in the right half
+    else:
+      high = mid - 1 // Target is in the left half
+
+  return -1  // Target not found (you can return
+
+",2026-05-15 23:58:25.813699
